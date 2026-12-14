@@ -1015,15 +1015,17 @@ if (!timingSafeEqual(signatureBuffer, expectedBuffer)) {
 }
 ```
 
-3. **CORS Handling**: Ngrok tunnel handles CORS in development
+3. **Dev server exposure**: The ngrok tunnel puts the dev server on the internet
 ```typescript
 // vite.config.ts
 export default defineConfig({
   server: {
-    allowedHosts: true  // Allow ngrok subdomain
+    allowedHosts: NGROK_ALLOWED_HOSTS  // localhost and ngrok domains only; never `true`
   }
 });
 ```
+The tunnel opens only when `NGROK_AUTHTOKEN` is set. Keep Vite on a patched release and stop
+`npm run dev` when you are not using it.
 
 4. **Token Validation**: Always verify tokens before use
 ```typescript

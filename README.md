@@ -22,9 +22,10 @@ Create a `.env` file in the root directory:
 # .env
 OMNEO_TENANT=your-tenant-name
 OMNEO_API_TOKEN=your-api-token
+NGROK_AUTHTOKEN=your-ngrok-authtoken
 ```
 
-Get your API token from the Omneo admin dashboard at Settings → API Tokens.
+Get your API token from the Omneo admin dashboard at Settings → API Tokens, and your ngrok authtoken from the [ngrok dashboard](https://dashboard.ngrok.com/get-started/your-authtoken). Without `NGROK_AUTHTOKEN` the dev server runs on localhost only and opens no tunnel.
 
 ### Step 3: Run the Setup Wizard
 
